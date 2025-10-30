@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAZAS DE GATOS</title>
+             <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="shadow">
+        <div class="container-logo"> 
+             <img src="cat_Logo.jpg" alt="" >
+        </div>
+        <div>
+            <button id="btn-dark-mode">modo claro</button>
+        </div>
+</header>
+<section class="main-container">
+        <p>Galeria de razas</p>
+        <h1>RAZAS DE GATOS</h1>
+        <span>Buscar raza</span>
+    </section>
+
+    <div class="search"> 
+        <input class="shadow" type="text" placeholder="Buscar raza" id="searchInput"/>
+        <button id="searchButton" type="button">Buscar</button>
+    </div>
+
+<section id="RAZAS" class="razas-container">
+    <p>Cargando razas...</p>
+</section>
+
+<script>
+    const API_URL = "https://api.thecatapi.com/v1/breeds";
+    const IMAGE_SEARCH_URL = "https://api.thecatapi.com/v1/images/search?breed_ids=";
+    const razasContainer = document.getElementById("RAZAS");
+    const searchInput = document.getElementById("searchInput");
+    const searchButton = document.getElementById("searchButton");
+
+    let todasLasRazas = [];
+
+    async function cargarRazas() {
+        razasContainer.innerHTML = "<p>Cargando razas...</p>";
+        try {
+            const response = await fetch(API_URL);
+            const data = await response.json();
+
+            // Cargar imágenes individuales si no vienen en el objeto
+            const razasConImagen = await Promise.all(
+                data.map(async raza => {
+                    let imagen = raza.image ? raza.image.url : null;
+                    if (!imagen && raza.id) {
+                        const imgResponse = await fetch(IMAGE_SEARCH_URL + raza.id);
+                        const imgData = await imgResponse.json();
+                        if (imgData[0] && imgData[0].url) {
+                            imagen = imgData[0].url;
+                        }
+                    }
+                    return { ...raza, imageUrl: imagen || "https://via.placeholder.com/200?text=Sin+Imagen" };
+                })
+            );
+
+            todasLasRazas = razasConImagen;
+            mostrarRazas(todasLasRazas);
+        } catch (error) {
+            razasContainer.innerHTML = "<p>Error al cargar las razas.</p>";
+            console.error(error);
+        }
+    }
+
+    function mostrarRazas(razas) {
+        razasContainer.innerHTML = "";
+        if (razas.length === 0) {
+            razasContainer.innerHTML = "<p class='mensaje'>No se encuentra la raza</p>";
+            return;
+        }
+
+        razas.forEach(raza => {
+            const div = document.createElement("div");
+            div.classList.add("raza");
+            div.innerHTML = `
+                <img src="${raza.imageUrl}" alt="${raza.name}">
+                <h3>${raza.name}</h3>
+                <p><strong>Origen:</strong> ${raza.origin}</p>
+                <p>${raza.temperament}</p>
+            `;
+            razasContainer.appendChild(div);
+        });
+    }
+
+    // Evento de búsqueda exacta o parcial
+    searchButton.addEventListener("click", () => {
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (query === "") {
+            mostrarRazas(todasLasRazas);
+            return;
+        }
+
+        const resultado = todasLasRazas.filter(raza => 
+            raza.name.toLowerCase().includes(query)
+        );
+
+        mostrarRazas(resultado);
+    });
+
+    // Modo oscuro
+    const btn = document.getElementById('btn-dark-mode');
+    btn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        btn.textContent = document.body.classList.contains('dark-mode') ? 'Modo claro' : 'Modo oscuro';
+    });
+
+    cargarRazas();
+</script>
+</body>
+</html>

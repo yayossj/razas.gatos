@@ -1,0 +1,106 @@
+ body {
+            font-family: Arial, sans-serif;
+            background-color: #f6f6f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffcc70;
+            padding: 15px 25px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        header img {
+            width: 80px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #ddd;
+        }
+
+        .main-container {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .razas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .raza {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .raza img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .raza:hover {
+            transform: scale(1.05);
+        }
+
+        /* Modo oscuro */
+        .dark-mode {
+            background-color: #1b1b1b;
+            color: #eee;
+        }
+
+        .dark-mode header {
+            background-color: #333;
+        }
+
+        .dark-mode .raza {
+            background-color: #2a2a2a;
+            color: #f2f2f2;
+        }
+
+        .search {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .search input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+            width: 250px;
+        }
+
+        .search button {
+            margin-left: 5px;
+        }
+        .mensaje {
+            text-align: center;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
